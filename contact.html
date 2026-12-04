@@ -1,0 +1,179 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Contact Braam Café and find us at 19 Ameshoff Street, Braamfontein, Johannesburg.">
+
+    <title>Contact | Braam Café</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a class="brand" href="index.html" aria-label="Braam Café home">
+                <span class="brand-main">BRAAM CAFÉ</span>
+                <span class="brand-sub">COFFEE · FOOD · COMMUNITY</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Menu</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    <li><a class="nav-cta" href="contact.html">Find us</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-intro">
+            <div class="page-intro-inner">
+
+                <p class="eyebrow">SAY HELLO</p>
+
+                <h1>Let's make it a coffee date.</h1>
+
+                <p>
+                    Have a question or want to know more?
+                    Send us a message using the form below.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="content-section">
+
+            <div class="contact-layout">
+
+                <aside class="contact-panel">
+
+                    <p class="eyebrow">VISIT THE NEIGHBOURHOOD</p>
+
+                    <h2>Find your way to us.</h2>
+
+                    <p>
+                        <strong>Location</strong><br>
+                        19 Ameshoff Street,<br>
+                        Braamfontein, 2001,<br>
+                        Johannesburg, South Africa
+                    </p>
+
+                    <p>
+                        <strong>Opening hours</strong><br>
+                        Monday – Friday: 07:00 – 18:00<br>
+                        Saturday: 08:00 – 16:00<br>
+                        Sunday: 08:00 – 14:00
+                    </p>
+
+                    <p>
+                        <strong>Email</strong><br>
+                        <a class="contact-email" href="mailto:hello@braamcafe.co.za">
+                            hello@braamcafe.co.za
+                        </a>
+                    </p>
+
+                </aside>
+
+                <form class="contact-form" id="contact-form" novalidate>
+
+                    <p class="eyebrow">SEND AN ENQUIRY</p>
+
+                    <div class="form-field">
+                        <label for="name">Your name</label>
+                        <input
+                            id="name"
+                            name="name"
+                            autocomplete="name"
+                            required
+                            aria-describedby="name-error"
+                        >
+                        <small class="error" id="name-error"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            aria-describedby="email-error"
+                        >
+                        <small class="error" id="email-error"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Your message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            required
+                            aria-describedby="message-error"
+                        ></textarea>
+                        <small class="error" id="message-error"></small>
+                    </div>
+
+                    <button class="button" type="submit">
+                        Send message
+                    </button>
+
+                    <p id="form-status" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+                <div class="footer-brand">BRAAM CAFÉ</div>
+
+                <p class="footer-copy">
+                    A neighbourhood café inspired by the warmth of good coffee,
+                    fresh bakes and meaningful moments.
+                </p>
+            </div>
+
+            <div>
+
+                <p class="eyebrow">COME AS YOU ARE</p>
+
+                <p class="footer-copy">
+                    19 Ameshoff Street<br>
+                    Braamfontein, 2001<br>
+                    Johannesburg, South Africa
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/validation.js" defer></script>
+
+</body>
+</html>
