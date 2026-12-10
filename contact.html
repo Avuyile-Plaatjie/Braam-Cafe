@@ -31,7 +31,6 @@
                     <li><a href="services.html">Menu</a></li>
                     <li><a href="about.html">Our Story</a></li>
                     <li><a href="contact.html" aria-current="page">Contact</a></li>
-                    <li><a class="nav-cta" href="contact.html">Find us</a></li>
                 </ul>
             </nav>
 
@@ -52,6 +51,31 @@
                     Send us a message using the form below.
                 </p>
 
+            </div>
+        </section>
+
+        <section class="location-section" id="find-us-map" aria-labelledby="location-heading">
+            <div class="location-inner">
+                <div class="location-heading">
+                    <p class="eyebrow">FIND YOUR WAY HERE</p>
+                    <h2 id="location-heading">Find us in Braamfontein.</h2>
+                    <p>Visit us at 19 Ameshoff Street, in the heart of Braamfontein, Johannesburg.</p>
+                </div>
+
+                <div class="map-frame">
+                    <iframe
+                        title="Map showing the Braam Café location at 19 Ameshoff Street, Braamfontein, Johannesburg"
+                        src="https://www.google.com/maps?q=-26.1904,28.0373&z=16&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="location-actions">
+                    <p><strong>BRAAM CAFÉ</strong><br>19 Ameshoff Street, Braamfontein, 2001, Johannesburg</p>
+                    <a class="button" href="https://www.google.com/maps/dir/?api=1&destination=19%20Ameshoff%20Street%2C%20Braamfontein%2C%20Johannesburg" target="_blank" rel="noopener noreferrer">Get directions</a>
+                </div>
             </div>
         </section>
 
@@ -101,7 +125,7 @@
                             required
                             aria-describedby="name-error"
                         >
-                        <small class="error" id="name-error"></small>
+                        <small class="error" id="name-error" aria-live="polite"></small>
                     </div>
 
                     <div class="form-field">
@@ -114,7 +138,7 @@
                             required
                             aria-describedby="email-error"
                         >
-                        <small class="error" id="email-error"></small>
+                        <small class="error" id="email-error" aria-live="polite"></small>
                     </div>
 
                     <div class="form-field">
@@ -126,7 +150,7 @@
                             required
                             aria-describedby="message-error"
                         ></textarea>
-                        <small class="error" id="message-error"></small>
+                        <small class="error" id="message-error" aria-live="polite"></small>
                     </div>
 
                     <button class="button" type="submit">

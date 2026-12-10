@@ -25,7 +25,6 @@
                     <li><a href="services.html">Menu</a></li>
                     <li><a href="about.html">Our Story</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li><a class="nav-cta" href="contact.html">Find us</a></li>
                 </ul>
             </nav>
         </div>
@@ -95,6 +94,27 @@
             </div>
         </section>
 
+        <section class="section weather-section" aria-labelledby="weather-heading">
+            <div class="container weather-layout">
+                <div>
+                    <p class="eyebrow">A LITTLE LOCAL UPDATE</p>
+                    <h2 id="weather-heading">The weather in Braamfontein.</h2>
+                    <p class="weather-intro">Planning a coffee stop? Check the latest local conditions before you head out.</p>
+                </div>
+                <div class="weather-card" id="weather-card" aria-live="polite" aria-busy="true">
+                    <p class="weather-status" id="weather-status">Loading current weather…</p>
+                    <div class="weather-result" id="weather-result" hidden>
+                        <p class="weather-place">BRAAMFONTEIN, JOHANNESBURG</p>
+                        <p class="weather-temperature"><span id="weather-temperature">--</span><span>°C</span></p>
+                        <p class="weather-description" id="weather-description"></p>
+                        <p class="weather-details">Feels like <strong id="weather-feels-like">--</strong>°C <span aria-hidden="true">·</span> Wind <strong id="weather-wind">--</strong> km/h</p>
+                    </div>
+                    <button class="weather-retry" id="weather-retry" type="button" hidden>Try again</button>
+                    
+                </div>
+            </div>
+        </section>
+
         <section class="quote-band">
             <p>“Good coffee is a reason to pause. Good company is a reason to stay.”</p>
             <span>The Braam Café philosophy</span>
@@ -120,5 +140,6 @@
     </footer>
 
     <script src="js/main.js" defer></script>
+    <script src="js/api.js" defer></script>
 </body>
 </html>

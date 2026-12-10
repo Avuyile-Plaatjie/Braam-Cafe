@@ -1,4 +1,4 @@
-# UX Research and Accessibility Plan
+# UX Research and Accessibility Documentation
 
 ## 1. User persona
 
@@ -8,36 +8,36 @@
 **Context:** Studies and spends time around Braamfontein.
 
 ### Goals
-- Find a café nearby with suitable food and drinks.
-- Check the menu and indicative prices.
-- Find opening hours and location information.
-- Contact the café without struggling on a phone.
+- Find a café in the area with suitable food and drinks.
+- Review the café's menu and understand its offerings.
+- Find location, opening-hour and contact information.
+- Use the website comfortably on a mobile phone.
 
 ### Needs
-- A mobile-friendly layout.
-- Clear menu categories and readable prices.
-- Easy-to-find contact details.
-- Simple navigation and clear calls to action.
+- A responsive layout and readable text.
+- Clear navigation and page headings.
+- Contact information that is easy to find.
+- A form that explains errors and how to correct them.
 
 ### Frustrations
 - Menus that are difficult to read on small screens.
-- Missing or outdated opening hours.
-- Unclear contact information.
-- Forms that do not explain what needs correcting.
+- Missing or unclear contact information.
+- Forms that show errors without explaining what to fix.
+- Pages that are difficult to navigate using a keyboard.
 
 ### Design implications
-- Keep navigation concise and consistent.
-- Use readable typography and sufficient contrast.
-- Put key information in predictable locations.
-- Make buttons and form controls large enough to use comfortably.
-- Provide visible validation messages.
+- Keep navigation consistent across all four pages.
+- Use clear headings, readable typography and sufficient contrast.
+- Keep important information in predictable locations.
+- Provide persistent form labels and understandable validation messages.
+- Ensure the layout reflows on narrow screens.
 
 ## 2. User journey
-1. Visitor opens the Home page.
-2. Visitor understands the café concept and sees a clear route to the menu.
-3. Visitor opens Services to review offerings.
-4. Visitor opens About to learn about the café.
-5. Visitor opens Contact to find practical details or submit an enquiry.
+1. Visitor opens the Home page and understands the café concept.
+2. Visitor checks the local weather feature before visiting.
+3. Visitor opens Menu to review the offerings.
+4. Visitor opens Our Story to learn about the café concept.
+5. Visitor opens Contact to find the proposed details or submit an enquiry.
 
 ## 3. Sitemap
 
@@ -46,32 +46,49 @@
                              |
        ------------------------------------------------
        |                    |             |            |
-      HOME               SERVICES        ABOUT       CONTACT
+      HOME                 MENU        OUR STORY     CONTACT
        |                    |             |            |
-  Introduction         Menu/offerings   Story       Contact details
-  Featured items       Categories       Values      Enquiry form
-  API feature           Prices*                      Location*
+  Introduction          Offerings       Story       Contact details
+  Featured items        Categories      Values      Enquiry form
+  Weather API           Images                      Location details*
 ```
-*Use clearly labelled illustrative content until details are verified.
+*Business details are illustrative project content and require confirmation before any real-world use.
 
-## 4. Wireframes
-Low-fidelity wireframes are supplied as SVG files in `docs/wireframes/` for Home, Services, About and Contact. They show content hierarchy and page structure rather than final visual styling. Review buddy details and sign-off are recorded in `client-and-review.md`; the buddy must complete that section after reviewing.
+## 4. Low-fidelity wireframes
 
-## 5. Accessibility checklist (WCAG 2.2 AA-informed)
-| Check | Planned implementation | Verification |
+Four low-fidelity PNG wireframes are supplied in `docs/wireframes/`:
+- `01_Home_Wireframe.png`
+- `02_Menu_Wireframe.png`
+- `03_Our_Story_Wireframe.png`
+- `04_Contact_Wireframe.png`
+
+The wireframes show page structure, content hierarchy, navigation and the location of key interactions. They are planning artefacts and do not, by themselves, prove that accessibility or responsive checks have passed.
+
+## 5. WCAG 2.2 AA-informed checklist and fixes
+
+| Accessibility consideration | Fix included in the project | Verification to perform |
 |---|---|---|
-| Page language | `lang="en"` on HTML element | Inspect source |
-| Page titles | Unique descriptive title per page | Browser tab |
-| Headings | One clear page-level heading and logical hierarchy | Inspect page |
-| Keyboard access | Links and controls usable without a mouse | Tab/Shift+Tab |
-| Focus visibility | Clear `:focus-visible` styling | Keyboard test |
-| Colour contrast | Check text and controls against backgrounds | Contrast checker |
-| Images | Useful alt text for informative images; empty alt for decorative images | Inspect every image |
-| Forms | Persistent labels and clear instructions | Keyboard/screen review |
-| Errors | Text explains the error and how to fix it | Submit invalid form |
-| Reflow | No horizontal scrolling at 360px | Responsive browser test |
-| Link purpose | Link text makes sense out of context | Inspect links |
-| Motion | Avoid unnecessary animation; respect reduced-motion preference | System setting |
+| Page language | Each page uses `lang="en"`. | Inspect each HTML opening tag. |
+| Page titles | Each page has a descriptive title. | Check browser tabs on all pages. |
+| Semantic structure | Header, navigation, main and footer landmarks are used. | Inspect the page structure. |
+| Keyboard navigation | Native links, buttons and form controls are used. | Navigate using Tab and Shift+Tab. |
+| Visible focus | Focus-visible outline is defined in the stylesheet. | Check every interactive control using keyboard only. |
+| Skip navigation | A skip link targets the main content. | Press Tab immediately after page load and activate it. |
+| Image alternatives | Informative images have descriptive alt text. | Inspect images and confirm the text matches the image. |
+| Form labels | Every form field has a visible, associated label. | Activate labels and inspect associations. |
+| Form errors | Reusable validation functions display field-level messages and set `aria-invalid`. | Submit empty and incorrectly completed forms. |
+| Error announcements | Error text is connected through `aria-describedby`; form status uses a live region. | Test with keyboard and, if available, a screen reader. |
+| Responsive reflow | CSS breakpoints adapt layouts for smaller screens. | Test at 360px, 768px and desktop widths. |
+| Reduced motion | A `prefers-reduced-motion` rule is included. | Enable reduced motion in system settings. |
+| Contrast | Existing text and component colours must be checked against WCAG contrast thresholds. | Use Lighthouse or a contrast checker; record actual findings. |
 
-## 6. Issues to check and fixes to record
-Do not mark a check as passed until it has actually been tested. Record each issue, the change made and the retest result in the final test log.
+## 6. Fixes made during this phase
+- Added an accessible weather component with a live status region, loading message, retry action and error message.
+- Added a clear focus style for keyboard navigation and retained the skip link.
+- Improved form validation by separating email checking, form validation, error display and form data collection into reusable functions.
+- Connected field error messages to their form controls and focused the first invalid field after submission.
+- Corrected the wireframe references to PNG and included the four supplied images in `docs/wireframes/`.
+
+## 7. Review and evidence
+
+The review-buddy details and approval fields must be completed by the actual reviewer. Do not enter a review date, feedback or sign-off unless the review took place. Record actual browser, keyboard, responsive and Lighthouse results in `docs/test-log.md` after performing the checks.
